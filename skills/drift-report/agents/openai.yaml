@@ -1,0 +1,5 @@
+# Codex: keep this skill user-invoked only ($drift-report), matching
+# `disable-model-invocation: true` in SKILL.md, because one run starts one
+# subagent per doc.
+policy:
+  allow_implicit_invocation: false

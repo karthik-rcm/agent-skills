@@ -1,0 +1,18 @@
+agent-skills
+Copyright 2026 karthik-rcm
+
+This product includes work derived from google/elephant-goldfish-model
+(https://github.com/google/elephant-goldfish-model), licensed under the
+Apache License, Version 2.0.
+
+skills/drift-report/SKILL.md is derived from that project's
+skills/egm-drift-report/SKILL.md. Taken: the four drift kinds (missing
+features, incomplete models, logic shortcuts, architectural divergence), the
+rule to report only differences, the "No drift detected" line, and the idea of
+a fresh reviewer that did not write the code.
+
+Changed by us: one fresh subagent per document instead of one session reading
+every file in sequence; a fifth drift kind (stale-reference); every finding is
+re-checked in the main session and dropped if it cannot be reproduced; findings
+cite file:line locations only; an inventory script picks the living docs; small
+findings can be fixed in the doc on confirmation. No report file is written.

@@ -1,0 +1,7 @@
+{
+  "name": "agent-skills",
+  "owner": { "name": "karthik-rcm" },
+  "plugins": [
+    { "name": "agent-skills", "source": "./" }
+  ]
+}
