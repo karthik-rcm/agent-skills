@@ -1,13 +1,45 @@
 # agent-skills
 
-Agent skills we use every day and test on camera on [Veridiff](https://www.youtube.com/@veridiff).
-Each one comes with the real results of the run we filmed.
+Agent skills, rules and hooks we use every day and test on camera on
+[Veridiff](https://www.youtube.com/@veridiff). Each one gets the real results of the run we film,
+added here as its video comes out.
+
+Three parts, installed separately:
+
+- **Skills** (plugin `agent-skills`): commands you run, such as `/agent-skills:drift-report`.
+- **Hooks** (plugin `agent-hooks`): guards that run on their own once installed. A separate
+  plugin, so installing the skills never switches hooks on.
+- **Rules** (folder [`rules/`](rules/README.md)): always-on instructions you copy in. Claude Code
+  plugins cannot ship rule files.
 
 ## Skills
 
 | Skill | What it does |
 | --- | --- |
 | [`drift-report`](skills/drift-report/SKILL.md) | Checks whether your docs still match your code. One fresh subagent reads each doc, the main session re-checks every finding, and only verified differences are printed. |
+| [`plan-explainer`](skills/plan-explainer/SKILL.md) | Explains a written plan in plain English in one message: every epic, every story as a short bullet, then what is out of scope and what is still open. Reads only the plan. |
+
+## Hooks
+
+| Hook | When it runs | What it does |
+| --- | --- | --- |
+| [`block-coauthor-trailer`](plugins/agent-hooks/scripts/block-coauthor-trailer.sh) | Before a shell command | Refuses a `git commit` whose message credits Claude or Anthropic as a co-author |
+| [`protect-files`](plugins/agent-hooks/scripts/protect-files.sh) | Before an edit | Blocks edits to `.env` files, service account JSON, and Alembic migrations that already exist on `main` |
+| [`check-stranded-patch`](plugins/agent-hooks/scripts/check-stranded-patch.sh) | After a shell command | Warns when pre-commit stashed your unstaged work and did not put it back, and prints the `git apply` to recover it |
+| [`slop-detect`](plugins/agent-hooks/scripts/slop-detect.sh) | After an edit to a UI file | Warns, never blocks, on generic "AI design" patterns: purple gradients, bounce easing, overused fonts, marketing buzzwords and more |
+
+Needs `jq`; `slop-detect` also needs `python3`. A missing tool means that hook skips.
+
+```bash
+claude plugin marketplace add karthik-rcm/agent-skills
+claude plugin install agent-hooks@agent-skills
+```
+
+## Rules
+
+Four always-on rules: plain writing, reading a source in full, reading the docs before coding
+against an API, and matching the existing pattern. How to copy them in:
+[`rules/README.md`](rules/README.md).
 
 ## Install (Claude Code)
 
@@ -21,10 +53,11 @@ Then, in Claude Code, inside your repository:
 ```text
 /agent-skills:drift-report
 /agent-skills:drift-report docs/
+/agent-skills:plan-explainer path/to/plan.md
 ```
 
-No plugin? Copy `skills/drift-report/` into `~/.claude/skills/` (every project) or
-`.claude/skills/` in one repository, then run `/drift-report`.
+No plugin? Copy a folder from `skills/` into `~/.claude/skills/` (every project) or
+`.claude/skills/` in one repository, then run `/drift-report` or `/plan-explainer`.
 
 ## drift-report
 
@@ -53,6 +86,10 @@ repositories, but we have not tested one yet.
 
 `drift-report` builds on the `egm-drift-report` skill in Google's
 [elephant-goldfish-model](https://github.com/google/elephant-goldfish-model)
-(Apache-2.0). See [`NOTICE`](NOTICE) for what we changed.
+(Apache-2.0). `slop-detect` reimplements the rule list of
+[pbakaus/impeccable](https://github.com/pbakaus/impeccable)'s slop detector (Apache-2.0). The
+ladder in `rules/consistency.md` comes from
+[DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) (MIT). See
+[`NOTICE`](NOTICE) for what we took and changed.
 
 Apache-2.0. See [`LICENSE`](LICENSE).

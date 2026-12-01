@@ -1,7 +1,9 @@
 {
   "name": "agent-skills",
-  "description": "Agent skills we use every day and test on camera, starting with drift-report.",
-  "version": "0.1.0",
-  "author": { "name": "karthik-rcm" },
+  "description": "Agent skills we use every day and test on camera: drift-report and plan-explainer.",
+  "version": "0.2.0",
+  "author": {
+    "name": "karthik-rcm"
+  },
   "license": "Apache-2.0"
 }

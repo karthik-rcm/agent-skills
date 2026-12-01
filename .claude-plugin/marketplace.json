@@ -1,7 +1,17 @@
 {
   "name": "agent-skills",
-  "owner": { "name": "karthik-rcm" },
+  "owner": {
+    "name": "karthik-rcm"
+  },
+  "description": "Agent skills, hooks and rules we use every day and test on camera on Veridiff.",
   "plugins": [
-    { "name": "agent-skills", "source": "./" }
+    {
+      "name": "agent-skills",
+      "source": "./"
+    },
+    {
+      "name": "agent-hooks",
+      "source": "./plugins/agent-hooks"
+    }
   ]
 }

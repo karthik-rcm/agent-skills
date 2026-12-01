@@ -16,3 +16,23 @@ every file in sequence; a fifth drift kind (stale-reference); every finding is
 re-checked in the main session and dropped if it cannot be reproduced; findings
 cite file:line locations only; an inventory script picks the living docs; small
 findings can be fixed in the doc on confirmation. No report file is written.
+
+---
+
+This product includes work derived from pbakaus/impeccable
+(https://github.com/pbakaus/impeccable, commit
+a5310c9cdae4df011ad9b56de807484250977e9a), licensed under the Apache License,
+Version 2.0.
+
+plugins/agent-hooks/scripts/slop-detect/detector.py reimplements the
+source-detectable subset of that project's deterministic slop-detector rule
+list and thresholds as our own standard-library Python checker. None of its
+code (CLI, worker, browser extension, hook.mjs) is included.
+
+---
+
+rules/consistency.md takes the idea of an ordered "ladder" walked before
+writing new code from the `ponytail` skill in DietrichGebert/ponytail
+(https://github.com/DietrichGebert/ponytail, commit
+6c97ffa48710714672214915ad092e3fc6e85516), MIT License, Copyright (c) 2026
+DietrichGebert. The text is our own; no files from that project are included.

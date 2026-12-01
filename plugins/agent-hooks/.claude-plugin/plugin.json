@@ -1,0 +1,7 @@
+{
+  "name": "agent-hooks",
+  "description": "Four guard hooks for Claude Code: no AI co-author on commits, catch work pre-commit failed to restore, block edits to secrets and shipped migrations, warn on generic AI design.",
+  "version": "0.1.0",
+  "author": { "name": "karthik-rcm" },
+  "license": "Apache-2.0"
+}
