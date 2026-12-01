@@ -12,6 +12,9 @@ Three parts, installed separately:
 - **Rules** (folder [`rules/`](rules/README.md)): always-on instructions you copy in. Claude Code
   plugins cannot ship rule files.
 
+Works with Claude Code and Codex. Skills and rules work in both. Hooks are Claude Code only for
+now. See [Codex](#codex).
+
 ## Skills
 
 | Skill | What it does |
@@ -58,6 +61,27 @@ Then, in Claude Code, inside your repository:
 
 No plugin? Copy a folder from `skills/` into `~/.claude/skills/` (every project) or
 `.claude/skills/` in one repository, then run `/drift-report` or `/plan-explainer`.
+
+## Codex
+
+Codex uses the same `SKILL.md` format, so the skills work as they are.
+
+```bash
+git clone https://github.com/karthik-rcm/agent-skills
+mkdir -p ~/.agents/skills
+cp -R agent-skills/skills/drift-report agent-skills/skills/plan-explainer ~/.agents/skills/
+```
+
+That makes them available in every repository. For one repository only, copy them into its
+`.agents/skills/` instead. Then type `$drift-report` or `$plan-explainer`, or pick one from
+`/skills`. `drift-report` runs only when you call it by name (its `agents/openai.yaml` turns off
+automatic use).
+
+- **Rules:** Codex reads `AGENTS.md`, not `.claude/rules/`. Add the rules to `~/.codex/AGENTS.md`
+  (every repository) or to the repository's own `AGENTS.md`. See
+  [`rules/README.md`](rules/README.md#codex).
+- **Hooks:** Claude Code only for now. Codex has hooks in a similar format, but we have not tested
+  these scripts on Codex. Two of them watch Claude Code's Edit and Write tools.
 
 ## drift-report
 

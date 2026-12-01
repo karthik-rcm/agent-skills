@@ -22,3 +22,16 @@ cp rules/writing.md rules/lossless-reference-ingestion.md rules/read-the-docs.md
 One repository only: copy the files you want into that repository's
 `.claude/rules/`. Claude Code loads every `.md` file in either folder at the
 start of a session.
+
+## Codex
+
+Codex reads `AGENTS.md`, not `.claude/rules/`. To use these rules in every repository, add them
+to your global `~/.codex/AGENTS.md`:
+
+```bash
+mkdir -p ~/.codex
+cat rules/writing.md rules/lossless-reference-ingestion.md rules/read-the-docs.md rules/consistency.md >> ~/.codex/AGENTS.md
+```
+
+For one repository only, add them to that repository's `AGENTS.md` instead. `>>` appends, so
+your existing instructions stay.
