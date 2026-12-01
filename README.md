@@ -27,11 +27,17 @@ now. See [Codex](#codex).
 | Hook | When it runs | What it does |
 | --- | --- | --- |
 | [`block-coauthor-trailer`](plugins/agent-hooks/scripts/block-coauthor-trailer.sh) | Before a shell command | Refuses a `git commit` whose message credits Claude or Anthropic as a co-author |
-| [`protect-files`](plugins/agent-hooks/scripts/protect-files.sh) | Before an edit | Blocks edits to `.env` files, service account JSON, and Alembic migrations that already exist on `main` |
-| [`check-stranded-patch`](plugins/agent-hooks/scripts/check-stranded-patch.sh) | After a shell command | Warns when pre-commit stashed your unstaged work and did not put it back, and prints the `git apply` to recover it |
-| [`slop-detect`](plugins/agent-hooks/scripts/slop-detect.sh) | After an edit to a UI file | Warns, never blocks, on generic "AI design" patterns: purple gradients, bounce easing, overused fonts, marketing buzzwords and more |
+| [`protect-files`](plugins/agent-hooks/scripts/protect-files.sh) | Before an edit or a shell command | Blocks edits to `.env` files, service account JSON, and Alembic migrations that already exist on `main`. Also blocks shell commands that write to `.env` or service account files (`echo X >> .env`, `sed -i`, `cp`, `tee`); reads such as `cat .env` pass |
+| [`check-stranded-patch`](plugins/agent-hooks/scripts/check-stranded-patch.sh) | After a shell command | Tells Claude when pre-commit stashed your unstaged work and did not put it back, with the `git apply` to recover it |
+| [`slop-detect`](plugins/agent-hooks/scripts/slop-detect.sh) | After an edit to a UI file | Tells Claude about generic "AI design" patterns: purple gradients, bounce easing, overused fonts, marketing buzzwords and more |
 
 Needs `jq`; `slop-detect` also needs `python3`. A missing tool means that hook skips.
+
+The two "after" hooks exit 2 with their message, because Claude Code shows a PostToolUse hook's
+output to Claude only on exit 2 ([hooks docs](https://code.claude.com/docs/en/hooks.md)). They
+cannot block: the edit or command already ran. Version 0.1.0 exited 0, so Claude never saw
+those two warnings; 0.1.1 fixes that and adds the shell check to `protect-files`. We found both
+problems by testing the hooks inside real Claude Code sessions.
 
 ```bash
 claude plugin marketplace add karthik-rcm/agent-skills

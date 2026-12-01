@@ -2,9 +2,10 @@
 # scripts/slop-detect.sh
 # PostToolUse (Edit|Write) hook — deterministic design-slop warning.
 #
-# WARN-ONLY. Always exits 0; it never blocks a tool call. It
-# prints advisory findings to stderr so Claude sees them in-context on the next
-# turn. The Claude Code hook matcher is tool-scoped (Edit|Write), not path-scoped
+# WARN-ONLY. With findings it prints them to stderr and exits 2: Claude Code
+# shows a PostToolUse hook's stderr to Claude only on exit 2 ("Claude never sees
+# stderr from a hook that exits 0", code.claude.com/docs/en/hooks.md). A
+# PostToolUse hook cannot block; the edit already happened. No findings: exit 0. The Claude Code hook matcher is tool-scoped (Edit|Write), not path-scoped
 # — so the UI-file allowlist is enforced in-script here and in detector.py, not
 # by the matcher.
 #
@@ -58,7 +59,11 @@ run_detector() {
   fi
 }
 
-# Findings go to stderr so Claude reads them; detector always exits 0 itself.
-run_detector >&2 2>/dev/null
-
+# Findings go to stderr with exit 2 so Claude reads them; the detector itself always
+# exits 0, and a skip or a detector error stays a silent exit 0.
+FINDINGS=$(run_detector 2>/dev/null)
+if printf '%s' "$FINDINGS" | grep -q '^⚠ design-slop'; then
+  printf '%s\n' "$FINDINGS" >&2
+  exit 2
+fi
 exit 0

@@ -1,6 +1,8 @@
 #!/bin/bash
 # scripts/check-stranded-patch.sh
 # PostToolUse hook — catches work pre-commit stashed and failed to restore.
+# Exits 2 with the warning on stderr, because Claude Code shows a PostToolUse
+# hook's stderr to Claude only on exit 2. It cannot block: the command already ran.
 #
 # WHY THIS EXISTS
 #
@@ -82,4 +84,4 @@ COUNT=$(printf '%s' "$STRANDED" | grep -c . )
   echo "    patches that apply here are listed."
 } >&2
 
-exit 0   # advisory: never block the operator's command
+exit 2   # PostToolUse: Claude sees this stderr; the command already ran, nothing is blocked
